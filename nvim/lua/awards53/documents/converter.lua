@@ -10,8 +10,10 @@ local script_path = vim.fn.fnamemodify(debug.getinfo(1).source:sub(2), ":h") .. 
 -- Запуск пакету завдань через Python-UNO
 local function run_uno_tasks(tasks)
     local payload = vim.fn.json_encode({ tasks = tasks })
-    local obj = vim.system({ "python3", script_path, payload }, { text = true }):wait()
-
+    local obj = vim.system({ "python3", script_path }, {
+        text = true,
+        stdin = payload,
+    }):wait()
     if obj.code ~= 0 then
         local err_msg = vim.trim(obj.stderr or "Невідома помилка обробки UNO")
         vim.notify("Помилка UNO:\n" .. err_msg, vim.log.levels.ERROR)

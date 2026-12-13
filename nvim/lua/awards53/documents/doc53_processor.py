@@ -171,10 +171,10 @@ def process_single_document(
 
 
 def main():
-    if len(sys.argv) < 2:
+    payload_raw = sys.stdin.read()
+    if not payload_raw:
         return
 
-    payload_raw = sys.argv[1]
     payload = json.loads(payload_raw)
 
     desktop, lo_process = get_desktop_via_pipe()
